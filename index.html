@@ -488,41 +488,43 @@
   }
   .dark-ov .dark-hint {
     position: fixed;
-    top: calc(1.2rem + env(safe-area-inset-top, 0px));
+    top: calc(1rem + env(safe-area-inset-top, 0px));
     left: 1rem;
     right: 1rem;
     text-align: center;
-    color: rgba(255, 255, 255, .8);
+    color: rgba(255, 255, 255, .88);
     font-size: .95rem;
     pointer-events: none;
     z-index: 22;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
   }
-  .dark-target {
+  .dark-item {
     position: absolute;
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
     border-radius: 50%;
-    background: radial-gradient(circle, #ffe48a, #ffb59e);
-    color: #241f47;
+    background: transparent;
+    color: #fff;
     display: grid;
     place-items: center;
     font-size: 2rem;
-    box-shadow: 0 0 28px rgba(255, 210, 120, .85);
     border: 0;
     cursor: pointer;
     z-index: 19;
+    transform: translate(-50%, -50%);
+    touch-action: manipulation;
   }
   .dark-mask {
     position: fixed;
     inset: 0;
     z-index: 21;
     pointer-events: none;
-    background: radial-gradient(circle 88px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(7, 5, 20, 0.96) 95%, #070514 100%);
+    background: radial-gradient(circle 72px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(7, 5, 20, 0.97) 92%, #070514 100%);
   }
 
-  /* Booster-Pack & Rubbellose */
+  /* Booster-Pack & Rubbellose (6 Teile für Panel 2) */
   .pack-btn {
-    display: block;
     width: 11.5rem;
     aspect-ratio: 2.5/3.5;
     margin: 1.25rem auto;
@@ -549,32 +551,20 @@
   .scratch-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: .75rem;
+    grid-template-rows: repeat(3, 1fr);
+    gap: .35rem;
+    aspect-ratio: var(--ar);
     margin: 1rem 0;
   }
   .scratch-card {
     position: relative;
-    aspect-ratio: 1/1;
-    border-radius: .75rem;
+    border-radius: .45rem;
     overflow: hidden;
-    border: 1.5px solid var(--line);
-    background: var(--bg);
-    display: grid;
-    place-items: center;
-    padding: .5rem;
-    text-align: center;
+    border: 1px solid var(--line);
+    background-image: var(--img);
+    background-size: 200% 300%;
     user-select: none;
     -webkit-user-select: none;
-  }
-  .scratch-secret {
-    font-size: .95rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  .scratch-secret span {
-    display: block;
-    font-size: 1.85rem;
-    margin-bottom: .25rem;
   }
   .scratch-cv {
     position: absolute;
@@ -585,10 +575,18 @@
     touch-action: none;
     cursor: pointer;
   }
+  .scratch-card.done {
+    border-color: var(--accent);
+  }
   .scratch-card.done .scratch-cv {
     opacity: 0;
     pointer-events: none;
     transition: opacity .35s ease;
+  }
+  .scratch-status {
+    font-size: .9rem;
+    color: var(--muted);
+    margin: .25rem 0 .75rem;
   }
 
   /* Tresor / Zahlenschloss */
@@ -630,8 +628,117 @@
 
   /* Cookie-Clicker Upgrades */
   .ck-hud {
-    max-width: 22rem;
-    margin: 0 auto 1rem;
+    max-width: 24rem;
+    margin: 0 auto .9rem;
+  }
+  .ck-count {
+    font-family: "Gowun Batang", Georgia, serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .ck-sub {
+    font-size: .88rem;
+    opacity: .9;
+    margin: .25rem 0 .5rem;
+  }
+  .ck-combo {
+    display: inline-block;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: rgba(255, 224, 102, .2);
+    color: #ffe066;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: .45rem;
+    transition: transform .12s ease, background .2s ease;
+  }
+  .ck-combo.fever {
+    background: #ffe066;
+    color: #241f47;
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(255, 224, 102, .75);
+  }
+  .ck-bar {
+    height: .7rem;
+    background: rgba(255,255,255,.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .ck-bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffb59e, #ffe066, #6bcb77);
+    transition: width .12s ease;
+  }
+  .ck-up {
+    margin-top: .85rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .45rem;
+    max-width: 24rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ck-up button {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .25);
+    font-size: .78rem;
+    line-height: 1.25;
+    padding: .48rem .55rem;
+    border-radius: .65rem;
+    text-align: left;
+    font-weight: 700;
+  }
+  .ck-up button.can {
+    background: #ffe066;
+    color: #241f47;
+    border-color: #ffe066;
+    box-shadow: 0 4px 12px rgba(0,0,0,.28);
+  }
+  .ck-up button:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+  }
+  .ck-up small {
+    display: block;
+    font-weight: 400;
+    opacity: .88;
+  }
+  .ck-gold {
+    position: fixed;
+    z-index: 16;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 1.75rem;
+    background: radial-gradient(circle, #fff3a1, #ffbe3b);
+    box-shadow: 0 0 24px rgba(255, 224, 102, .95);
+    animation: goldPulse .5s ease-in-out infinite alternate;
+  }
+  @keyframes goldPulse {
+    from { transform: scale(0.95); }
+    to { transform: scale(1.12); }
+  }
+  .ck-float {
+    position: fixed;
+    pointer-events: none;
+    z-index: 15;
+    font-weight: 700;
+    color: #ffe066;
+    font-size: 1.15rem;
+    text-shadow: 0 2px 6px rgba(0,0,0,.5);
+    animation: floatUp .7s ease-out forwards;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-48px) scale(1.1); opacity: 0; }
+  }
+  .bw.fever #big {
+    box-shadow: 0 .5rem 0 rgba(0, 0, 0, .35), 0 0 36px rgba(255, 224, 102, .85);
   }
   .ck-count {
     font-family: "Gowun Batang", Georgia, serif;
@@ -724,17 +831,17 @@
 const $ = id => document.getElementById(id);
 const A = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
 const KEY = "siegel2";
-const REV = { 3: 0, 7: 1, 8: 2, 9: 3, 11: 4, 12: 5 };
-const MAX_ST = 13;
+const REV = { 3: 0, 5: 1, 7: 2, 8: 3, 10: 4, 11: 5 };
+const MAX_ST = 12;
 
-let st = 0, rv = null, tm = null;
+let st = 0, rv = null, tm = null, ckLoop = null, goldTm = null;
 
 /* Fortschritt sicher aus localStorage laden */
 try {
   st = Math.max(0, Math.min(MAX_ST, parseInt(localStorage.getItem(KEY), 10) || 0));
 } catch (e) {}
 
-/* Mit #neu lässt sich das Spiel komplett zurücksetzen, mit #s0..#s13 direkt zu einer Stufe springen */
+/* Mit #neu lässt sich das Spiel komplett zurücksetzen, mit #s0..#s12 direkt zu einer Stufe springen */
 if (location.hash === "#neu") {
   st = 0;
   try { localStorage.removeItem(KEY); } catch (e) {}
@@ -748,8 +855,7 @@ const R = [
   { t: "Das zweite Siegel", q: "Welche Zahl kommt als Nächstes?", show: "3, 5, 8, 13, 21, …", hint: "Jede Zahl ist die Summe der beiden davor.", a: ["34"] },
   { t: "Das dritte Siegel", q: "Ich habe Zeiger, aber zeige nie auf dich. Ich laufe den ganzen Tag und komme doch nie an. Was bin ich?", hint: "Du siehst mich am Handgelenk oder an der Wand.", a: ["uhr", "eine uhr", "die uhr"] }
 ];
-const POL = { t: "Eine Frage zwischendurch", q: "Wohin ging die erste gemeinsame Reise?", hint: "Denk an den ersten Koffer, den ihr zusammen gepackt habt.", a: ["polen"] };
-const WEB = { t: "Zeit für eine Recherche", q: "Jahrestage haben Namen: Silber nach 25 Jahren, Perlen nach 30. Wie heißt der Hochzeitstag nach 15 Jahren? Die Antwort steht nicht hier. Du musst sie im Internet finden.", hint: "Suche nach den Namen der Hochzeitstage.", a: ["kristall", "kristallhochzeit", "kristallene hochzeit", "kristalljahrestag", "glas", "glashochzeit"] };
+const HOME = { t: "Geheime Suche zuhause", q: "Diesmal steht die Antwort nicht auf dem Handy. Ich habe irgendwo bei uns zuhause ein kleines Codewort versteckt. Finde es und tippe es hier ein!", hint: "Such mal ganz in Ruhe im Wohnzimmer / in deiner Nähe – zwei kurze Wörter.", a: ["bigpupa", "big pupa"] };
 const CJK = { t: "Eine Botschaft, die man nicht kopieren kann", q: "Diese Schriftzeichen lassen sich weder markieren noch kopieren. Aber vielleicht kann dein Handy sie lesen. Beantworte die Frage, die darin steckt.", hint: "Die Kamera-Suche oder eine Übersetzer-App kann Schrift in Bildern lesen.", a: ["levi"] };
 
 function confetti(ms = 3200) {
@@ -834,36 +940,27 @@ function ask(p, extra = "") {
 
 function jig(i) {
   const C = 3, N = 12;
-  let a = shuf(N), sel = -1;
-  $("stage").innerHTML = `<section class="card"><h2>${i ? "Noch ein Bild in Scherben" : "Ein Bild in Scherben"}</h2><p>Tippe zwei Teile an, um sie zu tauschen. Setze das Bild wieder zusammen. Fang am besten mit den Rändern an.</p><div class="jig p${i + 1}" id="j"></div></section>`;
-  const j = $("j");
-  const draw = () => {
-    j.innerHTML = a.map((t, k) => `<button type="button" aria-label="Teil ${k + 1}" class="${k === sel ? "sel" : ""}" style="background-position:${(t % C) * 50}% ${(Math.floor(t / C) * 100 / 3).toFixed(3)}%"></button>`).join("");
-  };
-  draw();
-  j.onclick = e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const k = [...j.children].indexOf(b);
-    if (sel < 0) sel = k;
-    else { [a[sel], a[k]] = [a[k], a[sel]]; sel = -1; }
-    draw();
-    if (a.every((t, k) => t === k)) {
-      j.classList.add("solved");
-      j.onclick = null;
-      setTimeout(done, 1000);
-    }
-  };
-}
-
-/* Taschenlampen-Suche nach dem ersten Puzzle */
+/* Taschenlampen-Suche: Voller Tisch voller Emojis – finde den Beagle! */
 function darkness() {
-  const rx = 18 + Math.random() * 64;
-  const ry = 24 + Math.random() * 54;
+  const pool = ["🐱","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🦆","🦉","🐺","🐴","🦄","🐝","🦋","🐌","🐞","🐢","🐙","🦀","🐠","🐬","🐳","🐊","🦓","🦒","🐘","🐪","🦘","🦔","🐿️","🐇","🦜","🦩","🦝","🍎","🍕","☕","🔑","🎲","🎧","⭐","🌙","🎈","📚","🕶️","🌵","🍀","💎","🎁","🧁","🍩","🍓","🧸"];
+  const total = 56;
+  const targetIdx = Math.floor(Math.random() * total);
+  const cols = 7, rows = 8;
+  const items = [];
+  for (let i = 0; i < total; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = 8 + (col + 0.2 + Math.random() * 0.6) * (84 / cols);
+    const y = 14 + (row + 0.2 + Math.random() * 0.6) * (78 / rows);
+    const isTarget = i === targetIdx;
+    const emoji = isTarget ? "🐶" : pool[Math.floor(Math.random() * pool.length)];
+    items.push(`<button type="button" class="dark-item" data-t="${isTarget ? 1 : 0}" aria-label="${isTarget ? "Beagle gefunden" : "Gegenstand"}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${emoji}</button>`);
+  }
+
   $("stage").innerHTML = `
     <div class="dark-ov" id="dk">
-      <div class="dark-hint">Huch, das Licht ist aus! Fahre mit dem Finger über den Bildschirm und tippe auf das versteckte Herz.</div>
-      <button type="button" class="dark-target" id="dt" aria-label="Verstecktes Herz gefunden" style="left:${rx}%;top:${ry}%;transform:translate(-50%,-50%)">❤️</button>
+      <div class="dark-hint">Huch, das Licht ist aus! Such den Tisch ab und tippe auf den <strong>Beagle 🐶</strong>.</div>
+      ${items.join("")}
       <div class="dark-mask" id="dm"></div>
     </div>`;
   const dk = $("dk"), dm = $("dm");
@@ -873,49 +970,52 @@ function darkness() {
   };
   dk.addEventListener("pointermove", e => move(e.clientX, e.clientY));
   dk.addEventListener("pointerdown", e => move(e.clientX, e.clientY));
-  $("dt").onclick = e => {
-    e.stopPropagation();
-    confetti(1800);
-    setTimeout(done, 500);
-  };
+  dk.querySelectorAll(".dark-item").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      if (btn.dataset.t === "1") {
+        confetti(1800);
+        setTimeout(done, 450);
+      } else {
+        btn.style.opacity = "0.25";
+        btn.disabled = true;
+      }
+    };
+  });
 }
 
-/* Booster-Pack mit 4 Rubbellosen */
+/* Booster-Pack: Panel 2 in 6 rubbelbaren Teilen (85% zum Freischalten) */
 function scratchPack() {
-  const items = [
-    { e: "🧳", t: "Erster Koffer" },
-    { e: "🇵🇱", t: "Polen" },
-    { e: "✨", t: "14 Jahre" },
-    { e: "💖", t: "Für immer" }
-  ];
   $("stage").innerHTML = `
     <section class="card center">
       <h2>Ein besonderes Pack</h2>
-      <p>Tippe auf das Pack, um es zu öffnen.</p>
+      <p>Tippe auf das Pack, um <strong>Panel 2</strong> auszupacken.</p>
       <button type="button" class="pack-btn" id="openPack">
-        <span>✨ Erinnerungen</span>
+        <span>✨ Panel-Pack</span>
         <small>Tippen zum Öffnen</small>
       </button>
     </section>`;
   $("openPack").onclick = () => {
+    const N = 6, C = 2;
     let cleared = 0;
     $("stage").innerHTML = `
       <section class="card center">
-        <h2>Rubbel alle 4 frei!</h2>
-        <p>Streiche mit dem Finger über die silbernen Felder.</p>
-        <div class="scratch-grid">
-          ${items.map((it, i) => `
-            <div class="scratch-card" id="sc${i}">
-              <div class="scratch-secret"><span>${it.e}</span>${it.t}</div>
+        <h2>Rubbel das Panel frei!</h2>
+        <p>Streiche mit dem Finger über alle 6 silbernen Teile, bis mindestens 85 % frei sind.</p>
+        <div class="scratch-grid p2">
+          ${[...Array(N)].map((_, i) => `
+            <div class="scratch-card p2" id="sc${i}" style="background-position:${(i % C) * 100}% ${(Math.floor(i / C) * 50)}%">
               <canvas class="scratch-cv" id="scc${i}"></canvas>
             </div>`).join("")}
         </div>
-        <button type="button" id="scNext" hidden>Weiter</button>
+        <p class="scratch-status" id="scStat">0 von 6 Teilen freigerubbelt</p>
+        <button type="button" id="scNext" hidden>Panel übernehmen</button>
       </section>`;
-    items.forEach((_, i) => {
+
+    for (let i = 0; i < N; i++) {
       const cv = $("scc" + i);
       const card = $("sc" + i);
-      const w = cv.width = 220, h = cv.height = 220;
+      const w = cv.width = 200, h = cv.height = 180;
       const x = cv.getContext("2d");
       const g = x.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, "#b8b8d1");
@@ -924,112 +1024,76 @@ function scratchPack() {
       x.fillStyle = g;
       x.fillRect(0, 0, w, h);
       x.fillStyle = "#4d4675";
-      x.font = "bold 20px Nunito, sans-serif";
+      x.font = "bold 18px Nunito, sans-serif";
       x.textAlign = "center";
-      x.fillText("RUBBELN", w / 2, h / 2 + 7);
+      x.fillText("RUBBELN", w / 2, h / 2 + 6);
 
       let drawing = false, finished = false, moves = 0;
       const pos = e => {
         const r = cv.getBoundingClientRect();
         return [(e.clientX - r.left) * (w / r.width), (e.clientY - r.top) * (h / r.height)];
       };
+      const checkCleared = () => {
+        const data = x.getImageData(0, 0, w, h).data;
+        let empty = 0, total = 0;
+        for (let k = 3; k < data.length; k += 16) {
+          total++;
+          if (data[k] === 0) empty++;
+        }
+        if (empty / total >= 0.85) {
+          finished = true;
+          card.classList.add("done");
+          cleared++;
+          $("scStat").textContent = `${cleared} von 6 Teilen freigerubbelt`;
+          if (cleared === N) {
+            $("scStat").textContent = "Alle 6 Teile frei!";
+            $("scNext").hidden = false;
+            confetti(1600);
+          }
+        }
+      };
       const scratch = e => {
         if (!drawing || finished) return;
         const [px, py] = pos(e);
         x.globalCompositeOperation = "destination-out";
         x.beginPath();
-        x.arc(px, py, 28, 0, Math.PI * 2);
+        x.arc(px, py, 16, 0, Math.PI * 2);
         x.fill();
         moves++;
-        if (moves % 10 === 0) {
-          const data = x.getImageData(0, 0, w, h).data;
-          let empty = 0;
-          for (let k = 3; k < data.length; k += 16) if (data[k] === 0) empty++;
-          if (empty / (data.length / 16) > 0.5) {
-            finished = true;
-            card.classList.add("done");
-            cleared++;
-            if (cleared === items.length) {
-              $("scNext").hidden = false;
-              confetti(1500);
-            }
-          }
-        }
+        if (moves % 6 === 0) checkCleared();
       };
       cv.addEventListener("pointerdown", e => { drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
       cv.addEventListener("pointermove", scratch);
-      cv.addEventListener("pointerup", () => { drawing = false; });
+      cv.addEventListener("pointerup", () => { drawing = false; if (!finished) checkCleared(); });
       cv.addEventListener("pointercancel", () => { drawing = false; });
-    });
+    }
     $("scNext").onclick = done;
   };
 }
-
-/* Tresor / Zahlenschloss: Tage vom 21.12.2012 bis 21.12.2026 = 5113 */
-function vault() {
-  const target = [5, 1, 1, 3];
-  const digits = [0, 0, 0, 0];
-  $("stage").innerHTML = `
-    <section class="card center" id="card">
-      <h2>Der Tresor</h2>
-      <p>Wie viele Tage sind vergangen, seit wir am <strong>21. Dezember 2012</strong> zusammengekommen sind (bis zum <strong>21. Dezember 2026</strong>)?</p>
-      <div class="vault">
-        ${digits.map((d, i) => `
-          <div class="dial">
-            <button type="button" data-i="${i}" data-d="1" aria-label="Stelle ${i + 1} erhöhen">▲</button>
-            <strong id="vd${i}">${d}</strong>
-            <button type="button" data-i="${i}" data-d="-1" aria-label="Stelle ${i + 1} verringern">▼</button>
-          </div>`).join("")}
-      </div>
-      <button type="button" id="vOpen">Schloss öffnen</button>
-      <p class="msg" id="msg" role="status"></p>
-      <button type="button" class="link" id="h">Hinweis zeigen</button>
-    </section>`;
-  $("stage").querySelectorAll(".dial button").forEach(b => {
-    b.onclick = () => {
-      const i = +b.dataset.i, d = +b.dataset.d;
-      digits[i] = (digits[i] + d + 10) % 10;
-      $("vd" + i).textContent = digits[i];
-    };
-  });
-  $("h").onclick = () => {
-    $("msg").textContent = "14 Jahre × 365 Tage + die 3 Schaltjahre (2016, 2020, 2024).";
-  };
-  $("vOpen").onclick = () => {
-    if (digits.every((d, i) => d === target[i])) {
-      confetti(1800);
-      setTimeout(done, 700);
-    } else {
-      $("msg").textContent = "Klickt noch nicht. Prüf die Zahl noch einmal.";
-      const c = $("card");
-      c.classList.remove("shake");
-      void c.offsetWidth;
-      c.classList.add("shake");
-    }
-  };
-}
-
-/* Cookie-Clicker mit Upgrades bis 1.000.000 */
+/* Cookie-Clicker 2.0: Combo-Fever, Auto-CPS, Upgrades & Goldene Herzen bis 1.000.000 */
 function clicker() {
   const GOAL = 1000000;
-  let score = 0, power = 1;
+  let score = 0, cpc = 1, cps = 0, combo = 0, lastClick = 0;
   const ups = [
-    { cost: 10, add: 5, label: "Warmup (+5)", bought: false },
-    { cost: 100, add: 25, label: "Doppelte Kraft (+25)", bought: false },
-    { cost: 500, add: 150, label: "Turbo-Finger (+150)", bought: false },
-    { cost: 2500, add: 1000, label: "Liebe×1000 (+1.000)", bought: false },
-    { cost: 15000, add: 10000, label: "Herz-Reaktor (+10.000)", bought: false },
-    { cost: 100000, add: 75000, label: "Unaufhaltsam (+75.000)", bought: false }
+    { name: "Cursor", desc: "+2 / Klick", base: 15, count: 0, cpc: 2, cps: 0 },
+    { name: "Auto-Tipper", desc: "+15 / Sek", base: 100, count: 0, cpc: 0, cps: 15 },
+    { name: "Liebes-Boost", desc: "+25 / Klick", base: 450, count: 0, cpc: 25, cps: 0 },
+    { name: "Turbo-Herz", desc: "+180 / Sek", base: 2200, count: 0, cpc: 0, cps: 180 },
+    { name: "Super-Klick", desc: "+350 / Klick", base: 9000, count: 0, cpc: 350, cps: 0 },
+    { name: "Herz-Fabrik", desc: "+2.200 / Sek", base: 35000, count: 0, cpc: 0, cps: 2200 }
   ];
-  const T = [50000, 200000, 450000, 700000, 900000];
+  const T = [150000, 350000, 550000, 750000, 920000];
+  const costOf = u => Math.ceil(u.base * Math.pow(1.65, u.count));
+  const multOf = () => combo >= 25 ? 5 : combo >= 14 ? 3 : combo >= 6 ? 2 : 1;
 
   $("stage").innerHTML = `
-    <section class="card"><h2>Etwas ist aufgetaucht</h2><p>Mitten im Bild steht plötzlich ein Knopf. Er braucht 1.000.000 Klicks – zum Glück gibt es Upgrades!</p></section>
-    <div class="ov">
-      <div style="width:100%;max-width:24rem">
+    <section class="card"><h2>Etwas ist aufgetaucht</h2><p>Knack die 1.000.000! Kauf Upgrades, halt die Combo hoch und schnapp dir die goldenen Herzen.</p></section>
+    <div class="ov" id="ckOv">
+      <div style="width:100%;max-width:25rem">
         <div class="ck-hud">
+          <div class="ck-combo" id="ckm">Combo ×1</div>
           <p class="ck-count" id="ckc">0</p>
-          <p class="ck-sub" id="cks">Ziel: 1.000.000 · +1 pro Klick</p>
+          <p class="ck-sub" id="cks">Ziel: 1.000.000 · +1/Klick · 0/Sek</p>
           <div class="ck-bar"><i id="ckb"></i></div>
         </div>
         <div class="bw" id="bw">
@@ -1046,49 +1110,104 @@ function clicker() {
       </div>
     </div>`;
 
-  const P = [...document.querySelectorAll(".cr path")], big = $("big"), ubox = $("cku");
-  const fmt = n => n.toLocaleString("de-DE");
+  const P = [...document.querySelectorAll(".cr path")], big = $("big"), ubox = $("cku"), bw = $("bw"), ckm = $("ckm");
+  const fmt = n => Math.floor(n).toLocaleString("de-DE");
+  let finished = false;
+
+  const spawnFloat = (text, x, y) => {
+    const fl = document.createElement("span");
+    fl.className = "ck-float";
+    fl.textContent = text;
+    fl.style.left = x + "px";
+    fl.style.top = y + "px";
+    document.body.appendChild(fl);
+    setTimeout(() => fl.remove(), 700);
+  };
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearInterval(ckLoop);
+    clearTimeout(goldTm);
+    document.querySelectorAll(".ck-gold").forEach(el => el.remove());
+    big.disabled = true;
+    bw.classList.add("break");
+    ubox.innerHTML = "";
+    confetti(2400);
+    setTimeout(done, 900);
+  };
 
   const renderHud = () => {
+    const m = multOf();
     $("ckc").textContent = fmt(Math.min(score, GOAL));
-    $("cks").textContent = `Ziel: 1.000.000 · +${fmt(power)} pro Klick`;
+    $("cks").textContent = `Ziel: 1.000.000 · +${fmt(cpc * m)}/Klick · ${fmt(cps)}/Sek`;
     $("ckb").style.width = Math.min(100, (score / GOAL) * 100) + "%";
+    ckm.textContent = m >= 5 ? `🔥 FEVER ×${m}!` : `Combo ×${m}`;
+    ckm.classList.toggle("fever", m >= 3);
+    bw.classList.toggle("fever", m >= 3);
     P.forEach((p, i) => p.style.opacity = score >= T[i] ? 1 : 0);
 
-    ubox.innerHTML = ups
-      .map((u, i) => (!u.bought && score >= u.cost) ? `<button type="button" data-u="${i}">⚡ ${u.label}</button>` : "")
-      .join("");
+    ubox.innerHTML = ups.map((u, i) => {
+      const c = costOf(u);
+      const can = score >= c;
+      return `<button type="button" class="${can ? "can" : ""}" data-u="${i}" ${can ? "" : "disabled"}>${u.name} (${u.count})<small>${u.desc} · Kosten: ${fmt(c)}</small></button>`;
+    }).join("");
     ubox.querySelectorAll("button").forEach(b => {
       b.onclick = () => {
         const u = ups[+b.dataset.u];
-        if (!u || u.bought) return;
-        u.bought = true;
-        power += u.add;
+        const c = costOf(u);
+        if (!u || score < c) return;
+        score -= c;
+        u.count++;
+        cpc += u.cpc;
+        cps += u.cps;
         renderHud();
       };
     });
   };
 
-  big.onclick = e => {
-    score += power;
-    if (e.clientX && e.clientY) {
-      const fl = document.createElement("span");
-      fl.className = "ck-float";
-      fl.textContent = "+" + fmt(power);
-      fl.style.left = e.clientX + "px";
-      fl.style.top = e.clientY + "px";
-      document.body.appendChild(fl);
-      setTimeout(() => fl.remove(), 700);
-    }
-    renderHud();
-    if (score >= GOAL) {
-      big.disabled = true;
-      $("bw").classList.add("break");
-      ubox.innerHTML = "";
-      confetti(2200);
-      setTimeout(done, 900);
-    }
+  const spawnGold = () => {
+    if (finished) return;
+    const g = document.createElement("button");
+    g.type = "button";
+    g.className = "ck-gold";
+    g.textContent = "💖";
+    g.style.left = (12 + Math.random() * 76) + "%";
+    g.style.top = (16 + Math.random() * 62) + "%";
+    g.onclick = () => {
+      const bonus = Math.max(1500, Math.floor(score * 0.18));
+      score += bonus;
+      spawnFloat("+" + fmt(bonus) + "!", g.getBoundingClientRect().left + 10, g.getBoundingClientRect().top);
+      g.remove();
+      renderHud();
+      if (score >= GOAL) finish();
+    };
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 4200);
+    goldTm = setTimeout(spawnGold, 7500 + Math.random() * 4500);
   };
+
+  big.onclick = e => {
+    if (finished) return;
+    const now = performance.now();
+    combo = (now - lastClick < 650) ? Math.min(35, combo + 1) : 1;
+    lastClick = now;
+    const gain = cpc * multOf();
+    score += gain;
+    if (e.clientX && e.clientY) spawnFloat("+" + fmt(gain), e.clientX, e.clientY);
+    renderHud();
+    if (score >= GOAL) finish();
+  };
+
+  ckLoop = setInterval(() => {
+    if (finished) return;
+    if (cps > 0) score += cps / 5;
+    if (combo > 0 && performance.now() - lastClick > 1400) combo = Math.max(0, combo - 2);
+    renderHud();
+    if (score >= GOAL) finish();
+  }, 200);
+
+  goldTm = setTimeout(spawnGold, 6000);
   renderHud();
 }
 
@@ -1193,7 +1312,7 @@ function trap() {
 
 function finale() {
   confetti(4500);
-  $("stage").innerHTML = `<section class="card letter"><p>Ach Schatz, von Jahr zu Jahr wird es schwerer und nun schlägt das 15te. Das ist quasi unser Kristalljahrestag. Kaum zu glauben eigentlich. Wie konnten denn schon 15 Jahre vergehen?</p><p>Es ist immer wieder erstaunlich wenn ich drüber nachdenke. Es sind so viele Sachen passiert, und 99% davon habe ich mit dir erlebt. Fast 50% meines Lebens sind mit dir in Erinnerung zu bringen, mal davon abgesehen, dass wir uns schon bevor wir zusammenkamen kannten kann man wirklich schon das „fast“ weglassen. Die Hälfte meines Lebens ist toll gewesen und die andere war einfach nur Unglaublich und das nur wegen dir. Ich bin so froh dich weiterhin an meiner Seite zu haben und würde nicht einen Tag mit dir missen wollen. Es bereichert mich auf jeder Ebene mit dir zu sein, zu reden, zu kuscheln, zu lachen, zu weinen, zu spaßen, zu reisen, zu chillen, zu spielen, zu zocken, zu rocken, zu singen, zu tanzen, zu backen, zu kochen, zu lieben, zu feiern, zu sein und einfach zu leben.</p><p>Ich könnte dir wieder ellenlang schreiben wie sehr ich dich Liebe und wie sehr ich dich schätze, aber diesmal möchte ich dich einfach in den arm nehmen und sagen: „ICH LIEBE DICH“</p></section><h2 class="gh">Die ganze Geschichte</h2>${[1, 2, 3, 4, 5, 6].map(i => `<div class="pic p${i}" role="img" aria-label="Manhwa-Panel ${i}"></div>`).join("")}`;
+  $("stage").innerHTML = `<section class="card letter"><p>Ach Schatz, von Jahr zu Jahr wird es schwerer und nun schlägt das 14te. Kaum zu glauben eigentlich. Wie konnten denn schon 14 Jahre vergehen?</p><p>Es ist immer wieder erstaunlich wenn ich drüber nachdenke. Es sind so viele Sachen passiert, und 99% davon habe ich mit dir erlebt. Fast 50% meines Lebens sind mit dir in Erinnerung zu bringen, mal davon abgesehen, dass wir uns schon bevor wir zusammenkamen kannten kann man wirklich schon das „fast“ weglassen. Die Hälfte meines Lebens ist toll gewesen und die andere war einfach nur Unglaublich und das nur wegen dir. Ich bin so froh dich weiterhin an meiner Seite zu haben und würde nicht einen Tag mit dir missen wollen. Es bereichert mich auf jeder Ebene mit dir zu sein, zu reden, zu kuscheln, zu lachen, zu weinen, zu spaßen, zu reisen, zu chillen, zu spielen, zu zocken, zu rocken, zu singen, zu tanzen, zu backen, zu kochen, zu lieben, zu feiern, zu sein und einfach zu leben.</p><p>Ich könnte dir wieder ellenlang schreiben wie sehr ich dich Liebe und wie sehr ich dich schätze, aber diesmal möchte ich dich einfach in den arm nehmen und sagen: „ICH LIEBE DICH“</p></section><h2 class="gh">Die ganze Geschichte</h2>${[1, 2, 3, 4, 5, 6].map(i => `<div class="pic p${i}" role="img" aria-label="Manhwa-Panel ${i}"></div>`).join("")}`;
 }
 
 const F = [
@@ -1204,8 +1323,7 @@ const F = [
   darkness,
   scratchPack,
   vault,
-  () => jig(1),
-  () => { ask(WEB, `<a class="btn" href="https://duckduckgo.com/" target="_blank" rel="noopener">Suchmaschine öffnen</a>`); },
+  () => ask(HOME),
   clicker,
   () => { ask(CJK, `<canvas id="cv" role="img" aria-label="Chinesische Schriftzeichen"></canvas>`); drawCJK(); },
   game,
@@ -1215,6 +1333,9 @@ const F = [
 
 function render() {
   clearInterval(tm);
+  clearInterval(ckLoop);
+  clearTimeout(goldTm);
+  document.querySelectorAll(".ck-gold").forEach(el => el.remove());
   const n = Object.keys(REV).filter(k => +k < st).length;
   $("slots").innerHTML = [...Array(6)].map((_, i) => `<div class="slot${i < n ? " on p" + (i + 1) : ""}"></div>`).join("");
   window.scrollTo(0, 0);
