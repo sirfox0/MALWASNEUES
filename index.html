@@ -940,6 +940,29 @@ function ask(p, extra = "") {
 
 function jig(i) {
   const C = 3, N = 12;
+  let a = shuf(N), sel = -1;
+  $("stage").innerHTML = `<section class="card"><h2>${i ? "Noch ein Bild in Scherben" : "Ein Bild in Scherben"}</h2><p>Tippe zwei Teile an, um sie zu tauschen. Setze das Bild wieder zusammen. Fang am besten mit den Rändern an.</p><div class="jig p${i + 1}" id="j"></div></section>`;
+  const j = $("j");
+  const draw = () => {
+    j.innerHTML = a.map((t, k) => `<button type="button" aria-label="Teil ${k + 1}" class="${k === sel ? "sel" : ""}" style="background-position:${(t % C) * 50}% ${(Math.floor(t / C) * 100 / 3).toFixed(3)}%"></button>`).join("");
+  };
+  draw();
+  j.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const k = [...j.children].indexOf(b);
+    if (sel < 0) sel = k;
+    else { [a[sel], a[k]] = [a[k], a[sel]]; sel = -1; }
+    draw();
+    if (a.every((t, k) => t === k)) {
+      j.classList.add("solved");
+      j.onclick = null;
+      confetti(1600);
+      setTimeout(done, 1000);
+    }
+  };
+}
+
 /* Taschenlampen-Suche: Voller Tisch voller Emojis – finde den Beagle! */
 function darkness() {
   const pool = ["🐱","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🦆","🦉","🐺","🐴","🦄","🐝","🦋","🐌","🐞","🐢","🐙","🦀","🐠","🐬","🐳","🐊","🦓","🦒","🐘","🐪","🦘","🦔","🐿️","🐇","🦜","🦩","🦝","🍎","🍕","☕","🔑","🎲","🎧","⭐","🌙","🎈","📚","🕶️","🌵","🍀","💎","🎁","🧁","🍩","🍓","🧸"];
@@ -1070,6 +1093,48 @@ function scratchPack() {
     $("scNext").onclick = done;
   };
 }
+
+/* Tresor: Wie viele Tage sind es vom 21.12.2012 bis zum 21.12.2026? (5113) */
+function vault() {
+  const d = [0, 0, 0, 0];
+  $("stage").innerHTML = `
+    <section class="card center" id="vcard">
+      <h2>Der Tresor</h2>
+      <p>Wie viele Tage sind es, seit wir zusammengekommen sind (21.12.2012) bis heute (21.12.2026)? Stell den Code ein!</p>
+      <div class="vault">
+        ${d.map((v, i) => `
+          <div class="dial">
+            <button type="button" data-i="${i}" data-s="1" aria-label="Ziffer ${i + 1} hoch">▲</button>
+            <strong id="vd${i}">${v}</strong>
+            <button type="button" data-i="${i}" data-s="-1" aria-label="Ziffer ${i + 1} runter">▼</button>
+          </div>`).join("")}
+      </div>
+      <button type="button" id="vopen">Tresor öffnen</button>
+      <p class="msg" id="vmsg" role="status"></p>
+      <button type="button" class="link" id="vh">Hinweis zeigen</button>
+    </section>`;
+  $("stage").querySelectorAll(".dial button").forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.i, s = +b.dataset.s;
+      d[i] = (d[i] + s + 10) % 10;
+      $("vd" + i).textContent = d[i];
+    };
+  });
+  $("vh").onclick = () => { $("vmsg").textContent = "14 Jahre × 365 Tage + die Schaltjahre 2016, 2020 und 2024."; };
+  $("vopen").onclick = () => {
+    if (d.join("") === "5113") {
+      confetti(1600);
+      setTimeout(done, 450);
+    } else {
+      $("vmsg").textContent = "Das Schloss klickt nicht. Probier es noch einmal!";
+      const c = $("vcard");
+      c.classList.remove("shake");
+      void c.offsetWidth;
+      c.classList.add("shake");
+    }
+  };
+}
+
 /* Cookie-Clicker 2.0: Combo-Fever, Auto-CPS, Upgrades & Goldene Herzen bis 1.000.000 */
 function clicker() {
   const GOAL = 1000000;
@@ -1233,54 +1298,30 @@ async function drawCJK() {
 }
 
 function game() {
-  let b = Array.from({ length: 6 }, () => Array(7).fill(0)), t = 1, over = false;
-  $("stage").innerHTML = `<section class="card" id="gcard"><h2>Das Duell</h2><p>Jetzt wird gespielt. Martin ist Rot und beginnt. Du bist Gelb. Vier in einer Reihe gewinnt. Schlägst du ihn, gehört dir das nächste Panel.</p><div class="c4" id="b"></div><p class="msg" id="gs" role="status"></p><button type="button" id="nw" hidden>Neues Spiel</button></section>`;
-  const bd = $("b"), gs = $("gs");
-  const draw = () => {
-    bd.innerHTML = b.map(r => r.map((v, c) => `<button type="button" data-c="${c}" aria-label="Spalte ${c + 1}" class="${v === 1 ? "r" : v === 2 ? "y" : ""}"></button>`).join("")).join("");
-    if (!over) gs.textContent = t === 1 ? "Martin (Rot) ist dran." : "Du (Gelb) bist dran.";
+  $("stage").innerHTML = `
+    <section class="card center" id="gcard">
+      <h2>🐉 Das Duell: Flamecraft Duels</h2>
+      <p>Jetzt wird's echt! Hol das Spiel raus: Du musst eine Runde <strong>Flamecraft Duels</strong> gegen Martin gewinnen. Wenn die Partie durch ist, tippe ehrlich auf das Ergebnis.</p>
+      <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:1.25rem">
+        <button type="button" id="winBtn">🔥 Ich habe gewonnen!</button>
+        <button type="button" class="link" id="loseBtn">Martin hat diese Runde gewonnen</button>
+      </div>
+      <p class="msg" id="gs" role="status"></p>
+    </section>`;
+  $("winBtn").onclick = () => {
+    $("winBtn").disabled = true;
+    $("loseBtn").disabled = true;
+    $("gs").textContent = "🎉 Gewonnen! DISCO & KONFETTI! Martin gibt sich geschlagen.";
+    $("gcard").classList.add("disco");
+    confetti(4000);
+    setTimeout(done, 2600);
   };
-  const win = (r, c, p) => [[0, 1], [1, 0], [1, 1], [1, -1]].some(([dr, dc]) => {
-    let k = 1;
-    for (const s of [1, -1]) {
-      let y = r + dr * s, x = c + dc * s;
-      while (b[y] && b[y][x] === p) { k++; y += dr * s; x += dc * s; }
-    }
-    return k >= 4;
-  });
-  draw();
-  $("nw").onclick = game;
-  bd.onclick = e => {
-    const el = e.target.closest("button");
-    if (!el || over) return;
-    const c = +el.dataset.c;
-    let r = 5;
-    while (r >= 0 && b[r][c]) r--;
-    if (r < 0) return;
-    b[r][c] = t;
-    if (win(r, c, t)) {
-      over = true;
-      draw();
-      if (t === 2) {
-        gs.textContent = "🎉 Gewonnen! DISCO & KONFETTI! Martin gibt sich geschlagen.";
-        $("gcard").classList.add("disco");
-        confetti(4000);
-        setTimeout(done, 2800);
-      } else {
-        gs.textContent = "Martin gewinnt diese Runde. Versuch es noch einmal.";
-        $("nw").hidden = false;
-      }
-      return;
-    }
-    if (b.every(row => row.every(Boolean))) {
-      over = true;
-      draw();
-      gs.textContent = "Unentschieden. Noch eine Runde?";
-      $("nw").hidden = false;
-      return;
-    }
-    t = 3 - t;
-    draw();
+  $("loseBtn").onclick = () => {
+    $("gs").textContent = "Knapp daneben! Noch eine Runde Flamecraft Duels – diesmal packst du ihn! 💪";
+    const c = $("gcard");
+    c.classList.remove("shake");
+    void c.offsetWidth;
+    c.classList.add("shake");
   };
 }
 
