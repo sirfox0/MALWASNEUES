@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2edff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1738" media="(prefers-color-scheme: dark)">
+<title>Bevor die Geschichte beginnt</title>
+<meta name="description" content="Rätselspiel in mehreren Stufen – sammle alle sechs Comic-Panels und öffne den Brief.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC&text=%E4%BD%A0%E4%BB%AC%E7%9A%84%E5%B0%8F%E9%BE%99%E5%8F%AB%E4%BB%80%E4%B9%88%E5%90%8D%E5%AD%97%EF%BC%9F&display=swap">
+<style>
+  /* Farb-Tokens & Dark-Mode */
+  :root {
+    color-scheme: light dark;
+    --ar: 3/4;
+    --bg: #f2edff;
+    --card: #ffffff;
+    --ink: #241f47;
+    --muted: #625c8c;
+    --accent: #d4553c;
+    --accent-ink: #ffffff;
+    --line: #d9d0f5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1738;
+      --card: #262150;
+      --ink: #f0ebff;
+      --muted: #a9a2d6;
+      --accent: #ffb59e;
+      --accent-ink: #2a1630;
+      --line: #3a3470;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1b1738;
+    --card: #262150;
+    --ink: #f0ebff;
+    --muted: #a9a2d6;
+    --accent: #ffb59e;
+    --accent-ink: #2a1630;
+    --line: #3a3470;
+  }
+
+  /* Die 6 Comic-Panels: Lege deine Bilder unter images/panel1.jpg ... panel6.jpg ab.
+     Solange die Dateien fehlen, sorgt der Farbverlauf für eine schöne Vorschau. */
+  .p1 { --img: url("images/panel1.jpg"), linear-gradient(135deg, #d9c6ff, #f7c5b4); }
+  .p2 { --img: url("images/panel2.jpg"), linear-gradient(135deg, #c6d4ff, #f7d6c5); }
+  .p3 { --img: url("images/panel3.jpg"), linear-gradient(135deg, #b8e0d2, #d9c6ff); }
+  .p4 { --img: url("images/panel4.jpg"), linear-gradient(135deg, #f7c5b4, #c6b8f5); }
+  .p5 { --img: url("images/panel5.jpg"), linear-gradient(135deg, #ffd6a5, #c6d4ff); }
+  .p6 { --img: url("images/panel6.jpg"), linear-gradient(135deg, #e5b8f4, #ffb59e); }
+
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1.05rem/1.6 "Nunito", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Safe-Area-Padding auf main, damit der Hintergrund randlos bis in die Notch läuft */
+  main {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding:
+      calc(2rem + env(safe-area-inset-top, 0px))
+      calc(1.15rem + env(safe-area-inset-right, 0px))
+      calc(3rem + env(safe-area-inset-bottom, 0px))
+      calc(1.15rem + env(safe-area-inset-left, 0px));
+  }
+
+  /* Auf iPad etwas großzügiger */
+  @media (min-width: 768px) {
+    main {
+      max-width: 40rem;
+      padding-top: calc(3rem + env(safe-area-inset-top, 0px));
+    }
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  h1, h2, .big {
+    font-family: "Gowun Batang", Georgia, serif;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.15rem);
+    margin: 0 0 .5rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin: 0 0 .5rem;
+  }
+
+  .intro {
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+
+  /* Fortschrittslots oben */
+  .slots {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: .4rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .slot {
+    aspect-ratio: var(--ar);
+    border: 2px dashed var(--line);
+    border-radius: .45rem;
+    background-image: var(--img);
+    background-size: cover;
+    background-position: center;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+
+  .slot.on {
+    border: 2px solid var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 24px rgba(36, 31, 71, 0.06);
+  }
+
+  .card p {
+    margin: .5rem 0;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .big {
+    font-size: clamp(1.75rem, 7vw, 2.2rem);
+    letter-spacing: .12em;
+    text-align: center;
+    margin: 1rem 0 !important;
+    word-break: break-word;
+  }
+
+  .pic {
+    aspect-ratio: var(--ar);
+    background-image: var(--img);
+    background-size: cover;
+    background-position: center;
+    border-radius: .65rem;
+    margin: 1rem 0;
+    width: 100%;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+  }
+
+  /* Formulare & Touch-optimierte Inputs (mind. 16px verhindert iOS-Auto-Zoom) */
+  form {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    font: inherit;
+    font-size: max(1rem, 16px);
+    padding: .75rem .95rem;
+    border-radius: .6rem;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  input:focus-visible,
+  button:focus-visible,
+  .hx:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 700;
+    padding: .75rem 1.15rem;
+    border: 0;
+    border-radius: .6rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .08s ease, opacity .15s ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  button.link {
+    background: none;
+    color: var(--muted);
+    padding: .5rem 0;
+    text-decoration: underline;
+    font-weight: 400;
+  }
+
+  a.btn {
+    display: inline-block;
+    margin: .5rem 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .msg {
+    min-height: 1.6em;
+    color: var(--muted);
+  }
+
+  .sr {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .shake {
+    animation: shake .35s;
+  }
+
+  @keyframes shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  canvas {
+    display: block;
+    margin: 1rem auto;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Schiebe-/Tauschpuzzle */
+  .jig {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    aspect-ratio: var(--ar);
+    margin: 1rem 0;
+    border-radius: .6rem;
+    overflow: hidden;
+    background: var(--line);
+    touch-action: manipulation;
+  }
+
+  .jig button {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-image: var(--img);
+    background-size: 300% 400%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+    transition: transform .12s ease;
+  }
+
+  .jig button.sel {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+    z-index: 1;
+    transform: scale(0.96);
+  }
+
+  .jig.solved button {
+    box-shadow: none;
+  }
+
+  /* Klick-Aufgabe Overlay */
+  .ov {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    background: rgba(14, 10, 36, .82);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+    color: #fff;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .bw {
+    position: relative;
+    width: 12.5rem;
+    height: 12.5rem;
+    margin: 0 auto 1rem;
+    animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+
+  #big {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    box-shadow: 0 .5rem 0 rgba(0, 0, 0, .35);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #big:active:not(:disabled) {
+    transform: translateY(.25rem);
+    box-shadow: 0 .25rem 0 rgba(0, 0, 0, .35);
+  }
+
+  .cr {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cr path {
+    fill: none;
+    stroke: #241f47;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+
+  .bw.break {
+    animation: boom .7s forwards;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); }
+    to { transform: none; }
+  }
+
+  @keyframes boom {
+    to { transform: scale(1.7) rotate(25deg); opacity: 0; }
+  }
+
+  /* Vier gewinnt */
+  .c4 {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: .35rem;
+    background: #3a34a0;
+    padding: .45rem;
+    border-radius: .75rem;
+    margin: 1rem 0;
+    touch-action: manipulation;
+  }
+
+  .c4 button {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 0;
+    background: var(--bg);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .2);
+  }
+
+  .c4 .r { background: #e0624a; }
+  .c4 .y { background: #f2c94c; }
+
+  /* Gesperrter Bildschirm (Trap) */
+  .trap {
+    background: #050807;
+    color: #39e08b;
+    font: .85rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+    border-radius: .7rem;
+    padding: 1rem;
+    overflow: hidden;
+    border: 1px solid #1f8a57;
+  }
+
+  .trap pre {
+    margin: .6rem 0;
+    color: #1f8a57;
+    white-space: pre-wrap;
+    word-break: break-all;
+    height: 9.5rem;
+    overflow: hidden;
+  }
+
+  .trap label {
+    display: block;
+    width: 100%;
+  }
+
+  .trap input {
+    background: #0b1210;
+    color: #39e08b;
+    border: 1px solid #1f8a57;
+    border-radius: .25rem;
+    width: 100%;
+    margin: .2rem 0 .6rem;
+    font: inherit;
+    font-size: max(.95rem, 16px);
+  }
+
+  .trap button {
+    background: #103a28;
+    color: #7dffb8;
+    border: 1px solid #1f8a57;
+    border-radius: .25rem;
+    font-weight: 400;
+    padding: .55rem .85rem;
+  }
+
+  .bar {
+    height: .6rem;
+    margin: .3rem 0 .8rem;
+    background: #0b1210;
+    border: 1px solid #1f8a57;
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 99%;
+    background: #39e08b;
+  }
+
+  /* Dezentes, aber auf Touchscreens gut treffbares Geheimnis */
+  .hx {
+    cursor: default;
+    padding: .25rem .35rem;
+    margin: -.25rem -.35rem;
+    display: inline-block;
+  }
+
+  /* Abschlussbrief */
+  .letter {
+    font-family: "Gowun Batang", Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.78;
+  }
+
+  .letter p {
+    margin: 0 0 1rem !important;
+  }
+
+  .letter p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .gh {
+    margin: 2rem 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shake, .bw { animation: none; }
+    .bw.break { animation: none; opacity: 0; }
+    .slot, .jig button, button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bevor die Geschichte beginnt</h1>
+  <p class="intro">Hinter diesem Siegel wartet etwas für dich. Sammle alle sechs Panels.</p>
+  <div class="slots" id="slots"></div>
+  <div id="stage"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const A = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
+const KEY = "siegel2";
+const REV = { 3: 0, 5: 1, 6: 2, 7: 3, 9: 4, 10: 5 };
+
+let st = 0, rv = null, tm = null;
+
+/* Fortschritt sicher aus localStorage laden */
+try {
+  st = Math.max(0, Math.min(11, parseInt(localStorage.getItem(KEY), 10) || 0));
+} catch (e) {}
+
+/* Mit #neu lässt sich das Spiel komplett zurücksetzen, mit #s0..#s11 direkt zu einer Stufe springen */
+if (location.hash === "#neu") {
+  st = 0;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  history.replaceState(null, "", location.pathname);
+}
+const hm = location.hash.match(/^#s(\d+)$/);
+if (hm) st = Math.min(11, +hm[1]);
+
+const R = [
+  { t: "Das erste Siegel", q: "Jemand hat jeden Buchstaben um drei Plätze im Alphabet nach vorn geschoben. Was steht hier wirklich?", show: "OLHEH", hint: "Cäsar schob jeden Buchstaben drei Plätze weiter. Schiebe zurück: O wird zu L.", a: ["liebe"] },
+  { t: "Das zweite Siegel", q: "Welche Zahl kommt als Nächstes?", show: "3, 5, 8, 13, 21, …", hint: "Jede Zahl ist die Summe der beiden davor.", a: ["34"] },
+  { t: "Das dritte Siegel", q: "Ich habe Zeiger, aber zeige nie auf dich. Ich laufe den ganzen Tag und komme doch nie an. Was bin ich?", hint: "Du siehst mich am Handgelenk oder an der Wand.", a: ["uhr", "eine uhr", "die uhr"] }
+];
+const POL = { t: "Eine Frage zwischendurch", q: "Wohin ging die erste gemeinsame Reise?", hint: "Denk an den ersten Koffer, den ihr zusammen gepackt habt.", a: ["polen"] };
+const WEB = { t: "Zeit für eine Recherche", q: "Jahrestage haben Namen: Silber nach 25 Jahren, Perlen nach 30. Wie heißt der Hochzeitstag nach 15 Jahren? Die Antwort steht nicht hier. Du musst sie im Internet finden.", hint: "Suche nach den Namen der Hochzeitstage.", a: ["kristall", "kristallhochzeit", "kristallene hochzeit", "kristalljahrestag", "glas", "glashochzeit"] };
+const CJK = { t: "Eine Botschaft, die man nicht kopieren kann", q: "Diese Schriftzeichen lassen sich weder markieren noch kopieren. Aber vielleicht kann dein Handy sie lesen. Beantworte die Frage, die darin steckt.", hint: "Die Kamera-Suche oder eine Übersetzer-App kann Schrift in Bildern lesen.", a: ["levi"] };
+
+function shuf(n) {
+  let a;
+  do {
+    a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.random() * (i + 1) | 0;
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+  } while (a.filter((v, i) => v === i).length > 2);
+  return a;
+}
+
+function done() {
+  const p = REV[st];
+  st++;
+  try { localStorage.setItem(KEY, st); } catch (e) {}
+  rv = p === undefined ? null : p;
+  render();
+}
+
+function ask(p, extra = "") {
+  $("stage").innerHTML = `<section class="card" id="card"><h2>${p.t}</h2><p>${p.q}</p>${p.show ? `<p class="big">${p.show}</p>` : ""}${extra}<form id="f"><label class="sr" for="a">Deine Antwort</label><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deine Antwort"><button type="submit">Antworten</button></form><p class="msg" id="msg" role="status"></p><button type="button" class="link" id="h">Hinweis zeigen</button></section>`;
+  const m = $("msg");
+  $("h").onclick = () => { m.textContent = p.hint; };
+  $("f").onsubmit = e => {
+    e.preventDefault();
+    const v = A($("a").value);
+    if (v && p.a.map(A).includes(v)) {
+      done();
+    } else {
+      m.textContent = "Noch nicht ganz. Versuch es noch einmal.";
+      const c = $("card");
+      c.classList.remove("shake");
+      void c.offsetWidth;
+      c.classList.add("shake");
+    }
+  };
+}
+
+function jig(i) {
+  const C = 3, N = 12;
+  let a = shuf(N), sel = -1;
+  $("stage").innerHTML = `<section class="card"><h2>${i ? "Noch ein Bild in Scherben" : "Ein Bild in Scherben"}</h2><p>Tippe zwei Teile an, um sie zu tauschen. Setze das Bild wieder zusammen. Fang am besten mit den Rändern an.</p><div class="jig p${i + 1}" id="j"></div></section>`;
+  const j = $("j");
+  const draw = () => {
+    j.innerHTML = a.map((t, k) => `<button type="button" aria-label="Teil ${k + 1}" class="${k === sel ? "sel" : ""}" style="background-position:${(t % C) * 50}% ${(Math.floor(t / C) * 100 / 3).toFixed(3)}%"></button>`).join("");
+  };
+  draw();
+  j.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const k = [...j.children].indexOf(b);
+    if (sel < 0) sel = k;
+    else { [a[sel], a[k]] = [a[k], a[sel]]; sel = -1; }
+    draw();
+    if (a.every((t, k) => t === k)) {
+      j.classList.add("solved");
+      j.onclick = null;
+      setTimeout(done, 1000);
+    }
+  };
+}
+
+function clicker() {
+  let n = 0;
+  const M = {
+    1: "Hm. Er scheint nichts zu merken.",
+    40: "Da hat es kurz geknackt.",
+    100: "Ein Riss. Mach weiter.",
+    170: "Gleich ist es so weit."
+  };
+  const T = [30, 70, 110, 150, 185];
+  $("stage").innerHTML = `<section class="card"><h2>Etwas ist aufgetaucht</h2><p>Mitten im Bild steht plötzlich ein Knopf. Er sieht stabil aus.</p></section><div class="ov"><div><div class="bw" id="bw"><button id="big" type="button">Drück mich</button><svg class="cr" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L44 30 L56 48 L46 70 L52 96"/><path d="M10 30 L34 40 L44 30"/><path d="M90 36 L68 46 L56 48"/><path d="M18 80 L40 66 L46 70"/><path d="M84 76 L62 62 L56 48"/></svg></div><p id="cm" role="status"></p></div></div>`;
+  const P = [...document.querySelectorAll(".cr path")], big = $("big");
+  big.onclick = () => {
+    n++;
+    P.forEach((p, i) => p.style.opacity = n >= T[i] ? 1 : 0);
+    if (M[n]) $("cm").textContent = M[n];
+    if (n >= 200) {
+      big.disabled = true;
+      $("bw").classList.add("break");
+      $("cm").textContent = "";
+      setTimeout(done, 900);
+    }
+  };
+}
+
+async function drawCJK() {
+  const cv = $("cv");
+  if (!cv) return;
+  const d = window.devicePixelRatio || 1, w = 300, h = 150;
+  cv.width = w * d;
+  cv.height = h * d;
+  const x = cv.getContext("2d");
+  x.scale(d, d);
+  try {
+    await Promise.race([
+      document.fonts.load('46px "Noto Serif SC"', "你们的小龙叫什么名字？"),
+      new Promise(r => setTimeout(r, 2500))
+    ]);
+  } catch (e) {}
+  x.fillStyle = getComputedStyle(document.body).color;
+  x.font = '46px "Noto Serif SC","Songti SC","STSong","Noto Sans CJK SC",serif';
+  x.textAlign = "center";
+  x.fillText("你们的小龙", w / 2, 60);
+  x.fillText("叫什么名字？", w / 2, 125);
+}
+
+function game() {
+  let b = Array.from({ length: 6 }, () => Array(7).fill(0)), t = 1, over = false;
+  $("stage").innerHTML = `<section class="card"><h2>Das Duell</h2><p>Jetzt wird gespielt. Martin ist Rot und beginnt. Du bist Gelb. Vier in einer Reihe gewinnt. Schlägst du ihn, gehört dir das nächste Panel.</p><div class="c4" id="b"></div><p class="msg" id="gs" role="status"></p><button type="button" id="nw" hidden>Neues Spiel</button></section>`;
+  const bd = $("b"), gs = $("gs");
+  const draw = () => {
+    bd.innerHTML = b.map(r => r.map((v, c) => `<button type="button" data-c="${c}" aria-label="Spalte ${c + 1}" class="${v === 1 ? "r" : v === 2 ? "y" : ""}"></button>`).join("")).join("");
+    if (!over) gs.textContent = t === 1 ? "Martin (Rot) ist dran." : "Du (Gelb) bist dran.";
+  };
+  const win = (r, c, p) => [[0, 1], [1, 0], [1, 1], [1, -1]].some(([dr, dc]) => {
+    let k = 1;
+    for (const s of [1, -1]) {
+      let y = r + dr * s, x = c + dc * s;
+      while (b[y] && b[y][x] === p) { k++; y += dr * s; x += dc * s; }
+    }
+    return k >= 4;
+  });
+  draw();
+  $("nw").onclick = game;
+  bd.onclick = e => {
+    const el = e.target.closest("button");
+    if (!el || over) return;
+    const c = +el.dataset.c;
+    let r = 5;
+    while (r >= 0 && b[r][c]) r--;
+    if (r < 0) return;
+    b[r][c] = t;
+    if (win(r, c, t)) {
+      over = true;
+      draw();
+      if (t === 2) {
+        gs.textContent = "Gewonnen! Martin muss zugeben, dass du besser bist.";
+        setTimeout(done, 1600);
+      } else {
+        gs.textContent = "Martin gewinnt diese Runde. Versuch es noch einmal.";
+        $("nw").hidden = false;
+      }
+      return;
+    }
+    if (b.every(row => row.every(Boolean))) {
+      over = true;
+      draw();
+      gs.textContent = "Unentschieden. Noch eine Runde?";
+      $("nw").hidden = false;
+      return;
+    }
+    t = 3 - t;
+    draw();
+  };
+}
+
+function trap() {
+  let d = 0;
+  $("stage").innerHTML = `<div class="trap"><div>SIEGEL 15 // SYSTEMCODE <span class="hx" id="k" tabindex="0" role="button">0x0F</span>: ZUGRIFF VERWEIGERT</div><pre id="mx" aria-hidden="true"></pre><div>ABGLEICH: 14 VON 15 SCHLÜSSELN GÜLTIG</div><div class="bar"><i></i></div><form id="f"><label>SCHLÜSSEL A<input autocomplete="off"></label><label>SCHLÜSSEL B<input autocomplete="off"></label><label>SCHLÜSSEL C<input autocomplete="off"></label><button type="submit">ENTSCHLÜSSELN</button><button type="button" class="d">NEU VERBINDEN</button><button type="button" class="d">NOTFALLCODE</button></form><p id="tp" role="status"></p></div>`;
+  const mx = $("mx");
+  const fill = () => {
+    let s = "";
+    for (let i = 0; i < 10; i++) {
+      let l = "";
+      for (let j = 0; j < 40; j++) l += "0123456789ABCDEF"[Math.random() * 16 | 0] + (j % 2 ? " " : "");
+      s += l + "\n";
+    }
+    mx.textContent = s;
+  };
+  fill();
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) tm = setInterval(fill, 160);
+  const bad = () => {
+    d++;
+    $("tp").textContent = d >= 15 ? "HINWEIS: Manche Zahlen tragen eine Verkleidung." : "FEHLER: Eingabe ungültig. Verbindung instabil.";
+  };
+  $("f").onsubmit = e => { e.preventDefault(); bad(); };
+  document.querySelectorAll(".d").forEach(x => x.onclick = bad);
+  const k = $("k");
+  k.onclick = done;
+  k.onkeydown = e => { if (e.key === "Enter" || e.key === " ") done(); };
+}
+
+function finale() {
+  $("stage").innerHTML = `<section class="card letter"><p>Ach Schatz, von Jahr zu Jahr wird es schwerer und nun schlägt das 15te. Das ist quasi unser Kristalljahrestag. Kaum zu glauben eigentlich. Wie konnten denn schon 15 Jahre vergehen?</p><p>Es ist immer wieder erstaunlich wenn ich drüber nachdenke. Es sind so viele Sachen passiert, und 99% davon habe ich mit dir erlebt. Fast 50% meines Lebens sind mit dir in Erinnerung zu bringen, mal davon abgesehen, dass wir uns schon bevor wir zusammenkamen kannten kann man wirklich schon das „fast“ weglassen. Die Hälfte meines Lebens ist toll gewesen und die andere war einfach nur Unglaublich und das nur wegen dir. Ich bin so froh dich weiterhin an meiner Seite zu haben und würde nicht einen Tag mit dir missen wollen. Es bereichert mich auf jeder Ebene mit dir zu sein, zu reden, zu kuscheln, zu lachen, zu weinen, zu spaßen, zu reisen, zu chillen, zu spielen, zu zocken, zu rocken, zu singen, zu tanzen, zu backen, zu kochen, zu lieben, zu feiern, zu sein und einfach zu leben.</p><p>Ich könnte dir wieder ellenlang schreiben wie sehr ich dich Liebe und wie sehr ich dich schätze, aber diesmal möchte ich dich einfach in den arm nehmen und sagen: „ICH LIEBE DICH“</p></section><h2 class="gh">Die ganze Geschichte</h2>${[1, 2, 3, 4, 5, 6].map(i => `<div class="pic p${i}" role="img" aria-label="Manhwa-Panel ${i}"></div>`).join("")}`;
+}
+
+const F = [
+  () => ask(R[0]),
+  () => ask(R[1]),
+  () => ask(R[2]),
+  () => jig(0),
+  () => ask(POL),
+  () => jig(1),
+  () => { ask(WEB, `<a class="btn" href="https://duckduckgo.com/" target="_blank" rel="noopener">Suchmaschine öffnen</a>`); },
+  clicker,
+  () => { ask(CJK, `<canvas id="cv" role="img" aria-label="Chinesische Schriftzeichen"></canvas>`); drawCJK(); },
+  game,
+  trap,
+  finale
+];
+
+function render() {
+  clearInterval(tm);
+  const n = Object.keys(REV).filter(k => +k < st).length;
+  $("slots").innerHTML = [...Array(6)].map((_, i) => `<div class="slot${i < n ? " on p" + (i + 1) : ""}"></div>`).join("");
+  window.scrollTo(0, 0);
+  if (rv !== null) {
+    const r = rv;
+    $("stage").innerHTML = `<section class="card center"><h2>Panel ${r + 1} von 6</h2><div class="pic p${r + 1}" role="img" aria-label="Manhwa-Panel ${r + 1}"></div><button id="go" type="button">${r === 5 ? "Zum Brief" : "Weiter"}</button></section>`;
+    $("go").onclick = () => { rv = null; render(); };
+    return;
+  }
+  F[st]();
+}
+
+render();
+</script>
+</body>
+</html>
