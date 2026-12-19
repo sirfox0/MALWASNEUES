@@ -740,58 +740,6 @@
   .bw.fever #big {
     box-shadow: 0 .5rem 0 rgba(0, 0, 0, .35), 0 0 36px rgba(255, 224, 102, .85);
   }
-  .ck-count {
-    font-family: "Gowun Batang", Georgia, serif;
-    font-size: 2.1rem;
-    font-weight: 700;
-    margin: 0;
-  }
-  .ck-sub {
-    font-size: .9rem;
-    opacity: .85;
-    margin: .15rem 0 .6rem;
-  }
-  .ck-bar {
-    height: .65rem;
-    background: rgba(255,255,255,.18);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .ck-bar i {
-    display: block;
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #ffb59e, #ffe066);
-    transition: width .12s ease;
-  }
-  .ck-up {
-    margin-top: .9rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .45rem;
-  }
-  .ck-up button {
-    background: #ffe066;
-    color: #241f47;
-    font-size: .88rem;
-    padding: .5rem .8rem;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.25);
-  }
-  .ck-float {
-    position: fixed;
-    pointer-events: none;
-    z-index: 15;
-    font-weight: 700;
-    color: #ffe066;
-    font-size: 1.15rem;
-    text-shadow: 0 2px 6px rgba(0,0,0,.5);
-    animation: floatUp .7s ease-out forwards;
-  }
-  @keyframes floatUp {
-    to { transform: translateY(-48px) scale(1.1); opacity: 0; }
-  }
 
   /* Disco & Konfetti */
   .disco {
@@ -855,7 +803,7 @@ const R = [
   { t: "Das zweite Siegel", q: "Welche Zahl kommt als Nächstes?", show: "3, 5, 8, 13, 21, …", hint: "Jede Zahl ist die Summe der beiden davor.", a: ["34"] },
   { t: "Das dritte Siegel", q: "Ich habe Zeiger, aber zeige nie auf dich. Ich laufe den ganzen Tag und komme doch nie an. Was bin ich?", hint: "Du siehst mich am Handgelenk oder an der Wand.", a: ["uhr", "eine uhr", "die uhr"] }
 ];
-const HOME = { t: "Geheime Suche zuhause", q: "Diesmal steht die Antwort nicht auf dem Handy. Ich habe irgendwo bei uns zuhause ein kleines Codewort versteckt. Finde es und tippe es hier ein!", hint: "Such mal ganz in Ruhe im Wohnzimmer / in deiner Nähe – zwei kurze Wörter.", a: ["bigpupa", "big pupa"] };
+const HOME = { t: "Geheime Suche zuhause", q: "Diesmal steht die Antwort nicht auf dem Handy. Ich habe irgendwo bei uns zuhause ein kleines Codewort versteckt. Finde es und tippe es hier ein!", hint: "Kalt / warm!", a: ["bigpupa", "big pupa"] };
 const CJK = { t: "Eine Botschaft, die man nicht kopieren kann", q: "Diese Schriftzeichen lassen sich weder markieren noch kopieren. Aber vielleicht kann dein Handy sie lesen. Beantworte die Frage, die darin steckt.", hint: "Die Kamera-Suche oder eine Übersetzer-App kann Schrift in Bildern lesen.", a: ["levi"] };
 
 function confetti(ms = 3200) {
@@ -1007,7 +955,7 @@ function darkness() {
   });
 }
 
-/* Booster-Pack: Panel 2 in 6 rubbelbaren Teilen (85% zum Freischalten) */
+/* Booster-Pack: Panel 2 in 6 rubbelbaren Teilen (85% zum Freischalten, feinerer Pinsel) */
 function scratchPack() {
   $("stage").innerHTML = `
     <section class="card center">
@@ -1080,7 +1028,7 @@ function scratchPack() {
         const [px, py] = pos(e);
         x.globalCompositeOperation = "destination-out";
         x.beginPath();
-        x.arc(px, py, 16, 0, Math.PI * 2);
+        x.arc(px, py, 10, 0, Math.PI * 2);
         x.fill();
         moves++;
         if (moves % 6 === 0) checkCleared();
@@ -1135,9 +1083,9 @@ function vault() {
   };
 }
 
-/* Cookie-Clicker 2.0: Combo-Fever, Auto-CPS, Upgrades & Goldene Herzen bis 1.000.000 */
+/* Cookie-Clicker 2.0: Combo-Fever, Auto-CPS, Upgrades & Goldene Herzen bis 10.000.000 */
 function clicker() {
-  const GOAL = 1000000;
+  const GOAL = 10000000;
   let score = 0, cpc = 1, cps = 0, combo = 0, lastClick = 0;
   const ups = [
     { name: "Cursor", desc: "+2 / Klick", base: 15, count: 0, cpc: 2, cps: 0 },
@@ -1147,18 +1095,18 @@ function clicker() {
     { name: "Super-Klick", desc: "+350 / Klick", base: 9000, count: 0, cpc: 350, cps: 0 },
     { name: "Herz-Fabrik", desc: "+2.200 / Sek", base: 35000, count: 0, cpc: 0, cps: 2200 }
   ];
-  const T = [150000, 350000, 550000, 750000, 920000];
+  const T = [1500000, 3500000, 5500000, 7500000, 9200000];
   const costOf = u => Math.ceil(u.base * Math.pow(1.65, u.count));
   const multOf = () => combo >= 25 ? 5 : combo >= 14 ? 3 : combo >= 6 ? 2 : 1;
 
   $("stage").innerHTML = `
-    <section class="card"><h2>Etwas ist aufgetaucht</h2><p>Knack die 1.000.000! Kauf Upgrades, halt die Combo hoch und schnapp dir die goldenen Herzen.</p></section>
+    <section class="card"><h2>Etwas ist aufgetaucht</h2><p>Knack die 10.000.000! Kauf Upgrades, halt die Combo hoch und schnapp dir die goldenen Herzen.</p></section>
     <div class="ov" id="ckOv">
       <div style="width:100%;max-width:25rem">
         <div class="ck-hud">
           <div class="ck-combo" id="ckm">Combo ×1</div>
           <p class="ck-count" id="ckc">0</p>
-          <p class="ck-sub" id="cks">Ziel: 1.000.000 · +1/Klick · 0/Sek</p>
+          <p class="ck-sub" id="cks">Ziel: 10.000.000 · +1/Klick · 0/Sek</p>
           <div class="ck-bar"><i id="ckb"></i></div>
         </div>
         <div class="bw" id="bw">
@@ -1205,7 +1153,7 @@ function clicker() {
   const renderHud = () => {
     const m = multOf();
     $("ckc").textContent = fmt(Math.min(score, GOAL));
-    $("cks").textContent = `Ziel: 1.000.000 · +${fmt(cpc * m)}/Klick · ${fmt(cps)}/Sek`;
+    $("cks").textContent = `Ziel: 10.000.000 · +${fmt(cpc * m)}/Klick · ${fmt(cps)}/Sek`;
     $("ckb").style.width = Math.min(100, (score / GOAL) * 100) + "%";
     ckm.textContent = m >= 5 ? `🔥 FEVER ×${m}!` : `Combo ×${m}`;
     ckm.classList.toggle("fever", m >= 3);
