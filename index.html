@@ -475,8 +475,239 @@
     margin: 2rem 0 0;
   }
 
+  /* Taschenlampen-Overlay */
+  .dark-ov {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #070514;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dark-ov .dark-hint {
+    position: fixed;
+    top: calc(1.2rem + env(safe-area-inset-top, 0px));
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
+    color: rgba(255, 255, 255, .8);
+    font-size: .95rem;
+    pointer-events: none;
+    z-index: 22;
+  }
+  .dark-target {
+    position: absolute;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe48a, #ffb59e);
+    color: #241f47;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    box-shadow: 0 0 28px rgba(255, 210, 120, .85);
+    border: 0;
+    cursor: pointer;
+    z-index: 19;
+  }
+  .dark-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 21;
+    pointer-events: none;
+    background: radial-gradient(circle 88px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(7, 5, 20, 0.96) 95%, #070514 100%);
+  }
+
+  /* Booster-Pack & Rubbellose */
+  .pack-btn {
+    display: block;
+    width: 11.5rem;
+    aspect-ratio: 2.5/3.5;
+    margin: 1.25rem auto;
+    border-radius: 1rem;
+    border: 2px solid rgba(255,255,255,.7);
+    background: linear-gradient(135deg, #6d5dfc, #d4553c, #ffb59e, #5ec4ff);
+    background-size: 250% 250%;
+    animation: holo 4s ease infinite;
+    color: #fff;
+    font-family: "Gowun Batang", Georgia, serif;
+    font-size: 1.15rem;
+    box-shadow: 0 12px 28px rgba(36, 31, 71, .28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: 1rem;
+  }
+  @keyframes holo {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .scratch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+    margin: 1rem 0;
+  }
+  .scratch-card {
+    position: relative;
+    aspect-ratio: 1/1;
+    border-radius: .75rem;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    padding: .5rem;
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .scratch-secret {
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .scratch-secret span {
+    display: block;
+    font-size: 1.85rem;
+    margin-bottom: .25rem;
+  }
+  .scratch-cv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .scratch-card.done .scratch-cv {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+
+  /* Tresor / Zahlenschloss */
+  .vault {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin: 1.25rem 0;
+  }
+  .dial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: .75rem;
+    overflow: hidden;
+    width: 3.6rem;
+  }
+  .dial button {
+    width: 100%;
+    padding: .45rem 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .dial button:active:not(:disabled) {
+    background: var(--line);
+    transform: none;
+  }
+  .dial strong {
+    font-family: "Gowun Batang", Georgia, serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    padding: .25rem 0;
+    color: var(--ink);
+  }
+
+  /* Cookie-Clicker Upgrades */
+  .ck-hud {
+    max-width: 22rem;
+    margin: 0 auto 1rem;
+  }
+  .ck-count {
+    font-family: "Gowun Batang", Georgia, serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .ck-sub {
+    font-size: .9rem;
+    opacity: .85;
+    margin: .15rem 0 .6rem;
+  }
+  .ck-bar {
+    height: .65rem;
+    background: rgba(255,255,255,.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .ck-bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffb59e, #ffe066);
+    transition: width .12s ease;
+  }
+  .ck-up {
+    margin-top: .9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem;
+  }
+  .ck-up button {
+    background: #ffe066;
+    color: #241f47;
+    font-size: .88rem;
+    padding: .5rem .8rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  .ck-float {
+    position: fixed;
+    pointer-events: none;
+    z-index: 15;
+    font-weight: 700;
+    color: #ffe066;
+    font-size: 1.15rem;
+    text-shadow: 0 2px 6px rgba(0,0,0,.5);
+    animation: floatUp .7s ease-out forwards;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-48px) scale(1.1); opacity: 0; }
+  }
+
+  /* Disco & Konfetti */
+  .disco {
+    animation: discoBg .55s linear infinite;
+  }
+  @keyframes discoBg {
+    0% { box-shadow: 0 0 0 3px #ff6b6b, 0 0 28px rgba(255,107,107,.55); }
+    25% { box-shadow: 0 0 0 3px #ffd93d, 0 0 28px rgba(255,217,61,.55); }
+    50% { box-shadow: 0 0 0 3px #6bcb77, 0 0 28px rgba(107,203,119,.55); }
+    75% { box-shadow: 0 0 0 3px #4d96ff, 0 0 28px rgba(77,150,255,.55); }
+    100% { box-shadow: 0 0 0 3px #ff6b6b, 0 0 28px rgba(255,107,107,.55); }
+  }
+  #confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .shake, .bw { animation: none; }
+    .shake, .bw, .pack-btn, .disco { animation: none; }
     .bw.break { animation: none; opacity: 0; }
     .slot, .jig button, button { transition: none; }
   }
@@ -493,23 +724,24 @@
 const $ = id => document.getElementById(id);
 const A = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
 const KEY = "siegel2";
-const REV = { 3: 0, 5: 1, 6: 2, 7: 3, 9: 4, 10: 5 };
+const REV = { 3: 0, 7: 1, 8: 2, 9: 3, 11: 4, 12: 5 };
+const MAX_ST = 13;
 
 let st = 0, rv = null, tm = null;
 
 /* Fortschritt sicher aus localStorage laden */
 try {
-  st = Math.max(0, Math.min(11, parseInt(localStorage.getItem(KEY), 10) || 0));
+  st = Math.max(0, Math.min(MAX_ST, parseInt(localStorage.getItem(KEY), 10) || 0));
 } catch (e) {}
 
-/* Mit #neu lässt sich das Spiel komplett zurücksetzen, mit #s0..#s11 direkt zu einer Stufe springen */
+/* Mit #neu lässt sich das Spiel komplett zurücksetzen, mit #s0..#s13 direkt zu einer Stufe springen */
 if (location.hash === "#neu") {
   st = 0;
   try { localStorage.removeItem(KEY); } catch (e) {}
   history.replaceState(null, "", location.pathname);
 }
 const hm = location.hash.match(/^#s(\d+)$/);
-if (hm) st = Math.min(11, +hm[1]);
+if (hm) st = Math.min(MAX_ST, +hm[1]);
 
 const R = [
   { t: "Das erste Siegel", q: "Jemand hat jeden Buchstaben um drei Plätze im Alphabet nach vorn geschoben. Was steht hier wirklich?", show: "OLHEH", hint: "Cäsar schob jeden Buchstaben drei Plätze weiter. Schiebe zurück: O wird zu L.", a: ["liebe"] },
@@ -519,6 +751,47 @@ const R = [
 const POL = { t: "Eine Frage zwischendurch", q: "Wohin ging die erste gemeinsame Reise?", hint: "Denk an den ersten Koffer, den ihr zusammen gepackt habt.", a: ["polen"] };
 const WEB = { t: "Zeit für eine Recherche", q: "Jahrestage haben Namen: Silber nach 25 Jahren, Perlen nach 30. Wie heißt der Hochzeitstag nach 15 Jahren? Die Antwort steht nicht hier. Du musst sie im Internet finden.", hint: "Suche nach den Namen der Hochzeitstage.", a: ["kristall", "kristallhochzeit", "kristallene hochzeit", "kristalljahrestag", "glas", "glashochzeit"] };
 const CJK = { t: "Eine Botschaft, die man nicht kopieren kann", q: "Diese Schriftzeichen lassen sich weder markieren noch kopieren. Aber vielleicht kann dein Handy sie lesen. Beantworte die Frage, die darin steckt.", hint: "Die Kamera-Suche oder eine Übersetzer-App kann Schrift in Bildern lesen.", a: ["levi"] };
+
+function confetti(ms = 3200) {
+  const old = $("confetti");
+  if (old) old.remove();
+  const cv = document.createElement("canvas");
+  cv.id = "confetti";
+  document.body.appendChild(cv);
+  const x = cv.getContext("2d");
+  const W = cv.width = window.innerWidth;
+  const H = cv.height = window.innerHeight;
+  const cols = ["#d4553c", "#ffd93d", "#6bcb77", "#4d96ff", "#ffb59e", "#c77dff"];
+  const ps = Array.from({ length: 130 }, () => ({
+    x: Math.random() * W,
+    y: -20 - Math.random() * H * 0.4,
+    w: 6 + Math.random() * 6,
+    h: 4 + Math.random() * 6,
+    vy: 2.5 + Math.random() * 3.8,
+    vx: (Math.random() - 0.5) * 3,
+    r: Math.random() * Math.PI,
+    vr: (Math.random() - 0.5) * 0.25,
+    c: cols[Math.random() * cols.length | 0]
+  }));
+  const t0 = performance.now();
+  function frame(now) {
+    x.clearRect(0, 0, W, H);
+    ps.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.r += p.vr;
+      x.save();
+      x.translate(p.x, p.y);
+      x.rotate(p.r);
+      x.fillStyle = p.c;
+      x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      x.restore();
+    });
+    if (now - t0 < ms) requestAnimationFrame(frame);
+    else cv.remove();
+  }
+  requestAnimationFrame(frame);
+}
 
 function shuf(n) {
   let a;
@@ -583,28 +856,240 @@ function jig(i) {
   };
 }
 
-function clicker() {
-  let n = 0;
-  const M = {
-    1: "Hm. Er scheint nichts zu merken.",
-    40: "Da hat es kurz geknackt.",
-    100: "Ein Riss. Mach weiter.",
-    170: "Gleich ist es so weit."
+/* Taschenlampen-Suche nach dem ersten Puzzle */
+function darkness() {
+  const rx = 18 + Math.random() * 64;
+  const ry = 24 + Math.random() * 54;
+  $("stage").innerHTML = `
+    <div class="dark-ov" id="dk">
+      <div class="dark-hint">Huch, das Licht ist aus! Fahre mit dem Finger über den Bildschirm und tippe auf das versteckte Herz.</div>
+      <button type="button" class="dark-target" id="dt" aria-label="Verstecktes Herz gefunden" style="left:${rx}%;top:${ry}%;transform:translate(-50%,-50%)">❤️</button>
+      <div class="dark-mask" id="dm"></div>
+    </div>`;
+  const dk = $("dk"), dm = $("dm");
+  const move = (cx, cy) => {
+    dm.style.setProperty("--mx", cx + "px");
+    dm.style.setProperty("--my", cy + "px");
   };
-  const T = [30, 70, 110, 150, 185];
-  $("stage").innerHTML = `<section class="card"><h2>Etwas ist aufgetaucht</h2><p>Mitten im Bild steht plötzlich ein Knopf. Er sieht stabil aus.</p></section><div class="ov"><div><div class="bw" id="bw"><button id="big" type="button">Drück mich</button><svg class="cr" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L44 30 L56 48 L46 70 L52 96"/><path d="M10 30 L34 40 L44 30"/><path d="M90 36 L68 46 L56 48"/><path d="M18 80 L40 66 L46 70"/><path d="M84 76 L62 62 L56 48"/></svg></div><p id="cm" role="status"></p></div></div>`;
-  const P = [...document.querySelectorAll(".cr path")], big = $("big");
-  big.onclick = () => {
-    n++;
-    P.forEach((p, i) => p.style.opacity = n >= T[i] ? 1 : 0);
-    if (M[n]) $("cm").textContent = M[n];
-    if (n >= 200) {
+  dk.addEventListener("pointermove", e => move(e.clientX, e.clientY));
+  dk.addEventListener("pointerdown", e => move(e.clientX, e.clientY));
+  $("dt").onclick = e => {
+    e.stopPropagation();
+    confetti(1800);
+    setTimeout(done, 500);
+  };
+}
+
+/* Booster-Pack mit 4 Rubbellosen */
+function scratchPack() {
+  const items = [
+    { e: "🧳", t: "Erster Koffer" },
+    { e: "🇵🇱", t: "Polen" },
+    { e: "✨", t: "14 Jahre" },
+    { e: "💖", t: "Für immer" }
+  ];
+  $("stage").innerHTML = `
+    <section class="card center">
+      <h2>Ein besonderes Pack</h2>
+      <p>Tippe auf das Pack, um es zu öffnen.</p>
+      <button type="button" class="pack-btn" id="openPack">
+        <span>✨ Erinnerungen</span>
+        <small>Tippen zum Öffnen</small>
+      </button>
+    </section>`;
+  $("openPack").onclick = () => {
+    let cleared = 0;
+    $("stage").innerHTML = `
+      <section class="card center">
+        <h2>Rubbel alle 4 frei!</h2>
+        <p>Streiche mit dem Finger über die silbernen Felder.</p>
+        <div class="scratch-grid">
+          ${items.map((it, i) => `
+            <div class="scratch-card" id="sc${i}">
+              <div class="scratch-secret"><span>${it.e}</span>${it.t}</div>
+              <canvas class="scratch-cv" id="scc${i}"></canvas>
+            </div>`).join("")}
+        </div>
+        <button type="button" id="scNext" hidden>Weiter</button>
+      </section>`;
+    items.forEach((_, i) => {
+      const cv = $("scc" + i);
+      const card = $("sc" + i);
+      const w = cv.width = 220, h = cv.height = 220;
+      const x = cv.getContext("2d");
+      const g = x.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#b8b8d1");
+      g.addColorStop(0.5, "#e2e2f0");
+      g.addColorStop(1, "#9a9ab8");
+      x.fillStyle = g;
+      x.fillRect(0, 0, w, h);
+      x.fillStyle = "#4d4675";
+      x.font = "bold 20px Nunito, sans-serif";
+      x.textAlign = "center";
+      x.fillText("RUBBELN", w / 2, h / 2 + 7);
+
+      let drawing = false, finished = false, moves = 0;
+      const pos = e => {
+        const r = cv.getBoundingClientRect();
+        return [(e.clientX - r.left) * (w / r.width), (e.clientY - r.top) * (h / r.height)];
+      };
+      const scratch = e => {
+        if (!drawing || finished) return;
+        const [px, py] = pos(e);
+        x.globalCompositeOperation = "destination-out";
+        x.beginPath();
+        x.arc(px, py, 28, 0, Math.PI * 2);
+        x.fill();
+        moves++;
+        if (moves % 10 === 0) {
+          const data = x.getImageData(0, 0, w, h).data;
+          let empty = 0;
+          for (let k = 3; k < data.length; k += 16) if (data[k] === 0) empty++;
+          if (empty / (data.length / 16) > 0.5) {
+            finished = true;
+            card.classList.add("done");
+            cleared++;
+            if (cleared === items.length) {
+              $("scNext").hidden = false;
+              confetti(1500);
+            }
+          }
+        }
+      };
+      cv.addEventListener("pointerdown", e => { drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+      cv.addEventListener("pointermove", scratch);
+      cv.addEventListener("pointerup", () => { drawing = false; });
+      cv.addEventListener("pointercancel", () => { drawing = false; });
+    });
+    $("scNext").onclick = done;
+  };
+}
+
+/* Tresor / Zahlenschloss: Tage vom 21.12.2012 bis 21.12.2026 = 5113 */
+function vault() {
+  const target = [5, 1, 1, 3];
+  const digits = [0, 0, 0, 0];
+  $("stage").innerHTML = `
+    <section class="card center" id="card">
+      <h2>Der Tresor</h2>
+      <p>Wie viele Tage sind vergangen, seit wir am <strong>21. Dezember 2012</strong> zusammengekommen sind (bis zum <strong>21. Dezember 2026</strong>)?</p>
+      <div class="vault">
+        ${digits.map((d, i) => `
+          <div class="dial">
+            <button type="button" data-i="${i}" data-d="1" aria-label="Stelle ${i + 1} erhöhen">▲</button>
+            <strong id="vd${i}">${d}</strong>
+            <button type="button" data-i="${i}" data-d="-1" aria-label="Stelle ${i + 1} verringern">▼</button>
+          </div>`).join("")}
+      </div>
+      <button type="button" id="vOpen">Schloss öffnen</button>
+      <p class="msg" id="msg" role="status"></p>
+      <button type="button" class="link" id="h">Hinweis zeigen</button>
+    </section>`;
+  $("stage").querySelectorAll(".dial button").forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.i, d = +b.dataset.d;
+      digits[i] = (digits[i] + d + 10) % 10;
+      $("vd" + i).textContent = digits[i];
+    };
+  });
+  $("h").onclick = () => {
+    $("msg").textContent = "14 Jahre × 365 Tage + die 3 Schaltjahre (2016, 2020, 2024).";
+  };
+  $("vOpen").onclick = () => {
+    if (digits.every((d, i) => d === target[i])) {
+      confetti(1800);
+      setTimeout(done, 700);
+    } else {
+      $("msg").textContent = "Klickt noch nicht. Prüf die Zahl noch einmal.";
+      const c = $("card");
+      c.classList.remove("shake");
+      void c.offsetWidth;
+      c.classList.add("shake");
+    }
+  };
+}
+
+/* Cookie-Clicker mit Upgrades bis 1.000.000 */
+function clicker() {
+  const GOAL = 1000000;
+  let score = 0, power = 1;
+  const ups = [
+    { cost: 10, add: 5, label: "Warmup (+5)", bought: false },
+    { cost: 100, add: 25, label: "Doppelte Kraft (+25)", bought: false },
+    { cost: 500, add: 150, label: "Turbo-Finger (+150)", bought: false },
+    { cost: 2500, add: 1000, label: "Liebe×1000 (+1.000)", bought: false },
+    { cost: 15000, add: 10000, label: "Herz-Reaktor (+10.000)", bought: false },
+    { cost: 100000, add: 75000, label: "Unaufhaltsam (+75.000)", bought: false }
+  ];
+  const T = [50000, 200000, 450000, 700000, 900000];
+
+  $("stage").innerHTML = `
+    <section class="card"><h2>Etwas ist aufgetaucht</h2><p>Mitten im Bild steht plötzlich ein Knopf. Er braucht 1.000.000 Klicks – zum Glück gibt es Upgrades!</p></section>
+    <div class="ov">
+      <div style="width:100%;max-width:24rem">
+        <div class="ck-hud">
+          <p class="ck-count" id="ckc">0</p>
+          <p class="ck-sub" id="cks">Ziel: 1.000.000 · +1 pro Klick</p>
+          <div class="ck-bar"><i id="ckb"></i></div>
+        </div>
+        <div class="bw" id="bw">
+          <button id="big" type="button">Drück mich</button>
+          <svg class="cr" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 4 L44 30 L56 48 L46 70 L52 96"/>
+            <path d="M10 30 L34 40 L44 30"/>
+            <path d="M90 36 L68 46 L56 48"/>
+            <path d="M18 80 L40 66 L46 70"/>
+            <path d="M84 76 L62 62 L56 48"/>
+          </svg>
+        </div>
+        <div class="ck-up" id="cku"></div>
+      </div>
+    </div>`;
+
+  const P = [...document.querySelectorAll(".cr path")], big = $("big"), ubox = $("cku");
+  const fmt = n => n.toLocaleString("de-DE");
+
+  const renderHud = () => {
+    $("ckc").textContent = fmt(Math.min(score, GOAL));
+    $("cks").textContent = `Ziel: 1.000.000 · +${fmt(power)} pro Klick`;
+    $("ckb").style.width = Math.min(100, (score / GOAL) * 100) + "%";
+    P.forEach((p, i) => p.style.opacity = score >= T[i] ? 1 : 0);
+
+    ubox.innerHTML = ups
+      .map((u, i) => (!u.bought && score >= u.cost) ? `<button type="button" data-u="${i}">⚡ ${u.label}</button>` : "")
+      .join("");
+    ubox.querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        const u = ups[+b.dataset.u];
+        if (!u || u.bought) return;
+        u.bought = true;
+        power += u.add;
+        renderHud();
+      };
+    });
+  };
+
+  big.onclick = e => {
+    score += power;
+    if (e.clientX && e.clientY) {
+      const fl = document.createElement("span");
+      fl.className = "ck-float";
+      fl.textContent = "+" + fmt(power);
+      fl.style.left = e.clientX + "px";
+      fl.style.top = e.clientY + "px";
+      document.body.appendChild(fl);
+      setTimeout(() => fl.remove(), 700);
+    }
+    renderHud();
+    if (score >= GOAL) {
       big.disabled = true;
       $("bw").classList.add("break");
-      $("cm").textContent = "";
+      ubox.innerHTML = "";
+      confetti(2200);
       setTimeout(done, 900);
     }
   };
+  renderHud();
 }
 
 async function drawCJK() {
@@ -630,7 +1115,7 @@ async function drawCJK() {
 
 function game() {
   let b = Array.from({ length: 6 }, () => Array(7).fill(0)), t = 1, over = false;
-  $("stage").innerHTML = `<section class="card"><h2>Das Duell</h2><p>Jetzt wird gespielt. Martin ist Rot und beginnt. Du bist Gelb. Vier in einer Reihe gewinnt. Schlägst du ihn, gehört dir das nächste Panel.</p><div class="c4" id="b"></div><p class="msg" id="gs" role="status"></p><button type="button" id="nw" hidden>Neues Spiel</button></section>`;
+  $("stage").innerHTML = `<section class="card" id="gcard"><h2>Das Duell</h2><p>Jetzt wird gespielt. Martin ist Rot und beginnt. Du bist Gelb. Vier in einer Reihe gewinnt. Schlägst du ihn, gehört dir das nächste Panel.</p><div class="c4" id="b"></div><p class="msg" id="gs" role="status"></p><button type="button" id="nw" hidden>Neues Spiel</button></section>`;
   const bd = $("b"), gs = $("gs");
   const draw = () => {
     bd.innerHTML = b.map(r => r.map((v, c) => `<button type="button" data-c="${c}" aria-label="Spalte ${c + 1}" class="${v === 1 ? "r" : v === 2 ? "y" : ""}"></button>`).join("")).join("");
@@ -658,8 +1143,10 @@ function game() {
       over = true;
       draw();
       if (t === 2) {
-        gs.textContent = "Gewonnen! Martin muss zugeben, dass du besser bist.";
-        setTimeout(done, 1600);
+        gs.textContent = "🎉 Gewonnen! DISCO & KONFETTI! Martin gibt sich geschlagen.";
+        $("gcard").classList.add("disco");
+        confetti(4000);
+        setTimeout(done, 2800);
       } else {
         gs.textContent = "Martin gewinnt diese Runde. Versuch es noch einmal.";
         $("nw").hidden = false;
@@ -705,6 +1192,7 @@ function trap() {
 }
 
 function finale() {
+  confetti(4500);
   $("stage").innerHTML = `<section class="card letter"><p>Ach Schatz, von Jahr zu Jahr wird es schwerer und nun schlägt das 15te. Das ist quasi unser Kristalljahrestag. Kaum zu glauben eigentlich. Wie konnten denn schon 15 Jahre vergehen?</p><p>Es ist immer wieder erstaunlich wenn ich drüber nachdenke. Es sind so viele Sachen passiert, und 99% davon habe ich mit dir erlebt. Fast 50% meines Lebens sind mit dir in Erinnerung zu bringen, mal davon abgesehen, dass wir uns schon bevor wir zusammenkamen kannten kann man wirklich schon das „fast“ weglassen. Die Hälfte meines Lebens ist toll gewesen und die andere war einfach nur Unglaublich und das nur wegen dir. Ich bin so froh dich weiterhin an meiner Seite zu haben und würde nicht einen Tag mit dir missen wollen. Es bereichert mich auf jeder Ebene mit dir zu sein, zu reden, zu kuscheln, zu lachen, zu weinen, zu spaßen, zu reisen, zu chillen, zu spielen, zu zocken, zu rocken, zu singen, zu tanzen, zu backen, zu kochen, zu lieben, zu feiern, zu sein und einfach zu leben.</p><p>Ich könnte dir wieder ellenlang schreiben wie sehr ich dich Liebe und wie sehr ich dich schätze, aber diesmal möchte ich dich einfach in den arm nehmen und sagen: „ICH LIEBE DICH“</p></section><h2 class="gh">Die ganze Geschichte</h2>${[1, 2, 3, 4, 5, 6].map(i => `<div class="pic p${i}" role="img" aria-label="Manhwa-Panel ${i}"></div>`).join("")}`;
 }
 
@@ -713,7 +1201,9 @@ const F = [
   () => ask(R[1]),
   () => ask(R[2]),
   () => jig(0),
-  () => ask(POL),
+  darkness,
+  scratchPack,
+  vault,
   () => jig(1),
   () => { ask(WEB, `<a class="btn" href="https://duckduckgo.com/" target="_blank" rel="noopener">Suchmaschine öffnen</a>`); },
   clicker,
